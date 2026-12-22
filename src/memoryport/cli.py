@@ -24,6 +24,15 @@ from .core import (
 )
 
 
+def _ensure_utf8_stdio() -> None:
+    """Windows 控制台默认编码（cp1252/GBK）打不出中文和 emoji，先切到 UTF-8。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def _print_entries(entries: list[dict]) -> None:
     if not entries:
         print("（无匹配记忆）")
@@ -124,6 +133,7 @@ def cmd_serve(host: str = "127.0.0.1", port: int = 8766,
 
 
 def main(argv: list[str] | None = None) -> int:
+    _ensure_utf8_stdio()
     args = build_parser().parse_args(argv)
     if args.command is None:
         # 无参数（双击 exe）：直接启动界面并打开浏览器

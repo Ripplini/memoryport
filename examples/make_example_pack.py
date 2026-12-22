@@ -23,6 +23,7 @@ DEMO_ENTRIES = [
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "demo-pack"
     pack = init_pack(out, name="示例记忆包", force=True)
     for category, content, tags in DEMO_ENTRIES:
