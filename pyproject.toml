@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memoryport"
+version = "0.1.0"
+description = "MemoryPort：把 AI 记住的偏好/事实打包成开放格式，搬到另一个 AI / Pack your AI memories into an open format and move them to another AI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ripplini" }]
+keywords = ["ai", "memory", "llm", "migration", "markdown"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+memoryport = "memoryport.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Ripplini/memoryport"
+
+[tool.setuptools.packages.find]
+where = ["src"]
